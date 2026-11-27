@@ -1,6 +1,6 @@
 # JDET Capital · Estrategia y parrilla de contenido
 
-Página interactiva con el brief de marca, la estrategia de marketing, el plan de 90 días y el calendario de publicaciones (23 nov – 20 dic 2026).
+Página interactiva con el brief de marca, la estrategia de marketing, el plan de 90 días y el calendario de publicaciones (30 nov – 27 dic 2026).
 
 ## Qué se guarda
 - Casillas del checklist de redes y de las tres fases del plan.
