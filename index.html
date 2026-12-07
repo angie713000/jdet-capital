@@ -147,10 +147,10 @@ footer{padding:30px 0;color:var(--mute);font-size:13px}
 <div class="card"><div class="lab">Para pegar al inicio de cualquier prompt de video</div><h3>Bloque de estilo · video</h3><div class="cpbox"><div class="pr">Estilo audiovisual JDET Capital: realismo cinematográfico, luz natural suave y cálida, profundidad de campo corta, cámara estable o con movimiento lento, paleta de azul marino, crema y dorado en decorado y vestuario. Sin texto, sin subtítulos, sin logotipos ni marcas de agua en la imagen. Sin música.</div><button class="cp" data-cpy>Copiar</button></div></div></div>
 <div class="card" style="margin-top:14px"><div class="lab">Medidas y entregas</div><h3>Qué se genera y qué se entrega</h3><ul class="dots">
 <li><b>Video:</b> usted genera los clips en bruto en Seedance 2.5 (el tamaño y la duración los elige en CapCut). Yo entrego 9:16 (1080 × 1920 px) para TikTok, Reels de Instagram y Reels de Facebook, y 4:5 (1080 × 1350 px) para LinkedIn, con subtítulos.</li>
-<li><b>Resumen por red:</b> LinkedIn (inglés) · imágenes y carruseles 4:5 (1080 × 1350 px), carrusel en PDF, video 4:5. Instagram · publicaciones 4:5 (1080 × 1350 px), Reels 9:16 (1080 × 1920 px). Facebook · publicaciones 4:5 (1080 × 1350 px), Reels 9:16 (1080 × 1920 px). TikTok · video 9:16 (1080 × 1920 px).</li>
+<li><b>Resumen por red:</b> LinkedIn (inglés) · foto fija con enlace 1.91:1 (1200 × 627 px), carruseles 4:5 (1080 × 1350 px), carrusel en PDF, video 4:5. Instagram · publicaciones 4:5 (1080 × 1350 px), Reels 9:16 (1080 × 1920 px). Facebook · foto fija con enlace 1.91:1 (1200 × 630 px), carruseles 4:5, Reels 9:16 (1080 × 1920 px). TikTok · video 9:16 (1080 × 1920 px).</li>
 <li><b>Idiomas:</b> cada carrusel y foto fija tiene dos juegos de prompts: inglés para LinkedIn y español para Instagram y Facebook. En los videos, los clips son los mismos; LinkedIn lleva subtítulos y rótulos en inglés, y las demás redes, en español.</li>
 <li><b>Carrusel:</b> una imagen por prompt, 4:5 (1080 × 1350 px). LinkedIn (inglés): un único PDF con todas las láminas en orden. Instagram (español): imágenes sueltas en el mismo orden (máximo 20). Facebook (español): imágenes sueltas en el mismo orden. Carruseles de la parrilla: q01 y q08 de 8 láminas, q05 (inglés, solo LinkedIn) de 7, q15 y q22 de 6.</li>
-<li><b>Foto fija:</b> una imagen 4:5 (1080 × 1350 px); se genera en inglés para LinkedIn y en español para Instagram y Facebook (q03, q20 y q28).</li>
+<li><b>Foto fija:</b> tres imágenes. Instagram, 4:5 (1080 × 1350 px). Facebook y LinkedIn, que llevan enlace en el texto, 1.91:1 (1200 × 630 y 1200 × 627 px). Inglés para LinkedIn y español para Instagram y Facebook.</li>
 <li><b>Texto deformado:</b> si el generador estropea una palabra, repita la imagen o envíemela y corrijo el texto.</li></ul></div>
 <div class="grid g2" style="margin-top:14px">
 <div class="card"><div class="lab">Paso previo, una sola vez</div><h3>Referencia de la presentadora</h3>
@@ -259,16 +259,24 @@ $('#weeks').addEventListener('click',e=>{const s=e.target.closest('.st'); if(s){
   if(p.guion) h+=`<h4 class="sh">Guion completo (lo que dice la persona, en español)</h4>${bx(p.guion)}`;
   if(li&&li.guion) h+=`<h4 class="sh">Subtítulos en inglés para LinkedIn (texto exacto)</h4>${bx(li.guion)}`;
   const tit=p.formato==='Video'?'Prompts para Seedance 2.5':p.formato==='Carrusel'?'Prompts del carrusel, imagen por imagen':'Prompt de la imagen';
+const linkX=(x,net)=>x.replace(/Imagen con formato 4:5 \(1080 × 1350 px\) para [^.]*\./,'Imagen horizontal 1.91:1 ('+(net==='LinkedIn'?'1200 × 627':'1200 × 630')+' px) para la publicación de '+net+' que lleva enlace; misma escena recompuesta en horizontal, con el texto dentro de la zona central.');
+const linkItems=(its,net,txt)=>(txt||'').includes('jdetcapital.com')?its.map(i=>({l:i.l?i.l.replace('4:5','1.91:1 · enlace'):i.l,x:linkX(i.x,net)})):its;
+const FOTO_NOTA='Tres imágenes: Instagram 4:5 (1080 × 1350 px); Facebook 1.91:1 de enlace (1200 × 630 px); LinkedIn 1.91:1 de enlace (1200 × 627 px). Si el texto sale deformado, repita la imagen o envíemela y corrijo el texto.';
   const lista=(its)=>its.map(i=>`${i.l?`<div class="il">${esc(i.l)}</div>`:''}${bx(i.x)}`).join('');
   if(p.formato==='Video'){
     h+=`<h4 class="sh">${tit}</h4><p class="nt">${p.nota}</p>${lista(p.items)}`;
     h+=`<h4 class="sh">Ficha de edición · TikTok, Instagram y Facebook (español)</h4><ul class="fi">${p.ficha.map(f=>`<li><b>${f[0]}:</b> ${f[1]}</li>`).join('')}<li><b>Subtítulos:</b> en todo el video, en español, con el texto exacto del guion.</li></ul>`;
     if(li&&li.ficha) h+=`<h4 class="sh">Ficha de edición · LinkedIn (inglés)</h4><ul class="fi">${li.ficha.map(f=>`<li><b>${f[0]}:</b> ${f[1]}</li>`).join('')}<li><b>Subtítulos:</b> en todo el video, en inglés, con el texto exacto de los subtítulos en inglés.</li></ul>`;
   } else if(en){
-    h+=`<h4 class="sh">${tit} · LinkedIn (inglés)</h4><p class="nt">${p.nota}</p>${lista(p.items)}`;
+    const foto=p.formato==='Foto fija'&&(p.texto||'').includes('jdetcapital.com');
+    h+=`<h4 class="sh">${tit} · LinkedIn (inglés)${foto?' · enlace 1.91:1':''}</h4><p class="nt">${foto?FOTO_NOTA:p.nota}</p>${lista(p.formato==='Foto fija'?linkItems(p.items,'LinkedIn',p.texto):p.items)}`;
+  } else if(p.formato==='Foto fija'&&(p.texto||'').includes('jdetcapital.com')){
+    h+=`<h4 class="sh">${tit} · Instagram (español)</h4><p class="nt">${FOTO_NOTA}</p>${lista(p.items.map(i=>({l:i.l,x:i.x.replace('para Instagram y Facebook','para Instagram')})))}`;
+    h+=`<h4 class="sh">${tit} · Facebook (español) · enlace 1.91:1</h4>${lista(linkItems(p.items,'Facebook',p.texto))}`;
+    if(li&&li.items) h+=`<h4 class="sh">${tit} · LinkedIn (inglés) · enlace 1.91:1</h4>${lista(linkItems(li.items,'LinkedIn',li.texto||p.texto))}`;
   } else {
     h+=`<h4 class="sh">${tit} · Instagram y Facebook (español)</h4><p class="nt">${p.nota}</p>${lista(p.items)}`;
-    if(li&&li.items) h+=`<h4 class="sh">${tit} · LinkedIn (inglés)</h4><p class="nt">${li.nota}</p>${lista(li.items)}`;
+    if(li&&li.items){ const lf=p.formato==='Foto fija'&&(li.texto||'').includes('jdetcapital.com'); h+=`<h4 class="sh">${tit} · LinkedIn (inglés)${lf?' · enlace 1.91:1':''}</h4><p class="nt">${lf?FOTO_NOTA:li.nota}</p>${lista(lf?linkItems(li.items,'LinkedIn',li.texto):li.items)}`; }
   }
   $('#dsec').innerHTML=h;
   $('#dnote').value=state['nota-'+p.id]||''; dlg.showModal();});
